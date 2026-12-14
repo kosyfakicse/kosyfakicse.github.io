@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - Chrysanthi Kosyfaki</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --text-dark: #2d2d2d;
+            --text-medium: #555;
+            --text-light: #777;
+            --text-muted: #999;
+            --bg-white: #fff;
+            --bg-light: #f8f9fa;
+            --bg-hover: #f0f1f2;
+            --border-light: #e9ecef;
+            --border-lighter: #f1f3f4;
+            --serif: "Palatino Linotype", Palatino, "Book Antiqua", "TeX Gyre Pagella", "Source Serif 4", Georgia, serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--serif); line-height: 1.6; color: var(--text-medium); background-color: var(--bg-white); min-height: 100vh; display: flex; flex-direction: column; }
+        .masthead { background-color: var(--bg-white); border-bottom: 1px solid var(--border-light); position: sticky; top: 0; z-index: 1000; }
+        .masthead__inner { max-width: 900px; margin: 0 auto; padding: 0 1rem; }
+        .site-nav { display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 0; }
+        .site-title { font-size: 1.1rem; font-weight: 600; color: var(--text-dark); text-decoration: none; font-family: var(--serif); }
+        .nav-links { display: flex; list-style: none; gap: 1.25rem; }
+        .nav-links a { color: var(--text-light); text-decoration: none; font-size: 0.95rem; font-family: var(--serif); font-weight: 500; transition: color 0.2s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--text-dark); }
+        #main { flex: 1; width: 100%; max-width: 900px; margin: 0 auto; padding: 1.25rem 1rem; }
+        .page-title { font-size: 1.25rem; font-weight: 600; font-variant: small-caps; letter-spacing: 0.5px; color: #3d3d3d; margin-bottom: 1rem; font-family: var(--serif); border-bottom: 1px solid var(--border-light); padding-bottom: 0.5rem; }
+        .page-footer { background-color: var(--bg-light); color: var(--text-light); padding: 1rem; margin-top: 1.5rem; border-top: 1px solid var(--border-light); }
+        .footer-content { max-width: 900px; margin: 0 auto; text-align: center; }
+        .footer-links { margin-bottom: 0.4rem; }
+        .footer-links a { color: var(--text-light); text-decoration: none; margin: 0 0.4rem; font-size: 0.72rem; font-family: var(--serif); }
+        .footer-links a:hover { color: var(--text-dark); }
+        .footer-copyright { font-size: 0.68rem; color: var(--text-muted); font-family: var(--serif); }
+        @media (max-width: 500px) { .nav-links { display: none; } #main { padding: 1rem 0.75rem; } }
+        .blog-item { margin-bottom: 0.9rem; font-size: 0.95rem; line-height: 1.5; }
+        .blog-title { color: var(--text-dark); text-decoration: underline; text-underline-offset: 2px; }
+        .blog-title:hover { color: #8b0000; }
+        .blog-summary { color: var(--text-light); font-size: 0.88rem; }
+        .post { max-width: 720px; margin: 0 auto; }
+        .post-back { font-size: 0.85rem; margin-bottom: 1rem; }
+        .post-back a { color: #8b0000; text-decoration: none; }
+        .post-back a:hover { text-decoration: underline; }
+        .post-title { font-size: 1.6rem; line-height: 1.25; color: var(--text-dark); font-weight: 600; margin-bottom: 0.3rem; }
+        .post-date { font-size: 0.88rem; color: var(--text-muted); border-bottom: 1px solid var(--border-light); padding-bottom: 0.8rem; margin-bottom: 1.4rem; }
+        .post-body { font-size: 1.02rem; line-height: 1.75; color: #3a3a3a; text-align: justify; hyphens: auto; }
+        .post-body p { margin-bottom: 1rem; }
+        .post-body h2 { font-size: 1.12rem; font-variant: small-caps; letter-spacing: 0.4px; color: var(--text-dark); margin: 1.8rem 0 0.6rem; text-align: left; }
+        .post-body a { color: #8b0000; text-decoration: underline; text-decoration-color: #e3c4c4; text-underline-offset: 2px; }
+        .post-body a:hover { text-decoration-color: #8b0000; }
+        .post-body img { display: block; max-width: 100%; margin: 1.4rem auto 0.4rem; }
+        .post-body .caption { font-size: 0.85rem; color: var(--text-light); text-align: center; margin-bottom: 1.4rem; }
+        @media (max-width: 640px) { .post-title { font-size: 1.35rem; } .post-body { text-align: left; } }
+        .blog-post { display: none; scroll-margin-top: 8rem; }
+        .blog-post:target { display: block; }
+        #main:has(.blog-post:target) .blog-list { display: none; }
+    </style>
+</head>
+<body>
+    <div class="masthead">
+        <div class="masthead__inner">
+            <nav class="site-nav">
+                <a href="index.html" class="site-title">Chrysanthi Kosyfaki</a>
+                <ul class="nav-links">
+                    <li><a href="publications.html">Publications</a></li>
+                    <li><a href="students.html">Students</a></li>
+                    <li><a href="talks.html">Talks</a></li>
+                    <li><a href="teaching.html">Teaching</a></li>
+                    <li><a href="blog.html" class="active">Blog</a></li>
+                    <li><a href="kosyfaki_cv.pdf" target="_blank">CV</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <div id="main">
+        <div class="blog-list">
+        <h1 class="page-title">Blog</h1>
+        <div class="blog-item"><a class="blog-title" href="#introduction">A Short Introduction</a> — December 2026<div class="blog-summary">A few words about me and my research.</div></div>
+        </div>
+        <article class="post blog-post" id="introduction">
+            <div class="post-back"><a href="blog.html">&larr; All posts</a></div>
+            <h1 class="post-title">A Short Introduction</h1>
+            <div class="post-date">December 2026</div>
+            <div class="post-body">
+                <p>I am Chrysanthi, a postdoctoral fellow at the CSE Department of HKUST. I joined HKUST in May 2025. Before that, I was a postdoc at the University of Hong Kong for two years, and I did my PhD at the University of Ioannina in Greece, supervised by Nikos Mamoulis.</p>
+                <p>During my PhD I worked on temporal interaction networks (TINs). These are graphs where each edge is an interaction that happens at some time and moves a quantity from one vertex to another, for example money in a transaction network or passengers in a transportation network. My first paper on this topic was on <a href="EDBT19.pdf">flow motifs</a> (EDBT 2019), and later I worked on computing the <a href="flowcompICDE21.pdf">flow between two vertices</a> when the interactions have to be followed in time order (ICDE 2021).</p>
+                <p>While working on flows, I became interested in where the quantity that reaches a vertex originally came from. This was my first step into data provenance (<a href="icde21.pdf">ICDE 2022</a>), and provenance is still the main topic of my research.</p>
+                <p>Now I mostly work on provenance for streaming systems. Keeping provenance for every tuple in a stream is costly, so I study a lightweight form of provenance, which keeps a short summary of what each source contributed to the outputs within a time window, instead of the individual tuples. I also work on downstream provenance, which goes in the other direction. It starts from a source that had a problem and finds how many outputs this source affected. Our <a href="vldb2026.pdf">PVLDB 2026 vision paper</a> on temporal attribution in dataflows explains how these ideas fit together. This year I also gave a tutorial on data provenance at SIGMOD 2026, which I prepared together with Paul Groth.</p>
+                <p>Recently, I started working on a new problem: what it costs to keep provenance. Provenance is often needed long after an output was produced, for example when someone checks a result weeks later, so it has to be saved somewhere. There are several ways to do this. We can compute provenance while the job runs and store it, or keep the inputs and compute it only when someone asks. We also have to decide where to store it and for how long. Each choice costs something different, in overhead on the running job, in storage, or in the time to answer a question later. I would like to predict these costs before the job runs, so that we can pick a good option for a given budget. One idea I am exploring is to keep small provenance summaries that are cheap to store, and use them to estimate how expensive the detailed provenance would be.</p>
+                <p>In this blog I will write about my research, some ideas that are not papers yet, and things I learn while working with my students. If you work on similar problems, I would be happy to hear from you (<a href="mailto:ckosyfaki@cse.ust.hk">ckosyfaki@cse.ust.hk</a>).</p>
+            </div>
+        </article>
+    </div>
+
+    <div class="page-footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="https://github.com/kosyfakicse"><i class="fab fa-github"></i> GitHub</a>
+            </div>
+            <div class="footer-copyright">© 2025 Chrysanthi Kosyfaki</div>
+        </div>
+    </div>
+</body>
+</html>
