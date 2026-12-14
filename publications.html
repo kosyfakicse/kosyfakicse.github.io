@@ -32,11 +32,6 @@
         .nav-links a:hover, .nav-links a.active { color: var(--text-dark); }
         #main { flex: 1; width: 100%; max-width: 900px; margin: 0 auto; padding: 1.25rem 1rem; }
         .page-title { font-size: 1.25rem; font-weight: 600; font-variant: small-caps; letter-spacing: 0.5px; color: #3d3d3d; margin-bottom: 1rem; font-family: var(--serif); border-bottom: 1px solid var(--border-light); padding-bottom: 0.5rem; }
-        .publication-item { margin-bottom: 0.75rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border-lighter); }
-        .publication-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-        .publication-title { font-weight: 600; color: var(--text-dark); margin-bottom: 0.12rem; font-size: 0.95rem; line-height: 1.35; }
-        .publication-authors { color: var(--text-light); margin-bottom: 0.08rem; font-size: 0.85rem; }
-        .publication-venue { color: var(--text-muted); font-size: 0.82rem; font-family: var(--serif); font-weight: 500; }
         .page-footer { background-color: var(--bg-light); color: var(--text-light); padding: 1rem; margin-top: 1.5rem; border-top: 1px solid var(--border-light); }
         .footer-content { max-width: 900px; margin: 0 auto; text-align: center; }
         .footer-links { margin-bottom: 0.4rem; }
@@ -44,7 +39,39 @@
         .footer-links a:hover { color: var(--text-dark); }
         .footer-copyright { font-size: 0.68rem; color: var(--text-muted); font-family: var(--serif); }
         @media (max-width: 500px) { .nav-links { display: none; } #main { padding: 1rem 0.75rem; } }
-        .me { text-decoration: underline; text-underline-offset: 2px; color: var(--text-dark); }
+        .pub-intro { font-size: 0.85rem; color: var(--text-light); margin: -0.4rem 0 1.4rem; }
+        .pub-intro a { color: #8b0000; text-decoration: none; }
+        .pub-intro a:hover { text-decoration: underline; }
+        .pub-group { display: grid; grid-template-columns: 4.2rem 1fr; gap: 0 1.2rem; margin-bottom: 0.6rem; }
+        .pub-year { font-size: 1.05rem; font-weight: 600; color: #8b0000; padding-top: 0.55rem; text-align: right; font-variant-numeric: oldstyle-nums; }
+        .pub-year.small { font-size: 0.82rem; line-height: 1.25; font-variant: small-caps; letter-spacing: 0.3px; }
+        .pub-list { border-left: 1px solid var(--border-light); }
+        .pub { padding: 0.55rem 0 0.7rem 1.1rem; position: relative; border-bottom: 1px solid var(--border-lighter); transition: background-color 0.2s; }
+        .pub:last-child { border-bottom: none; }
+        .pub::before { content: ""; position: absolute; left: -4px; top: 0.95rem; width: 7px; height: 7px; border-radius: 50%; background: #fff; border: 1px solid #b9b9b9; transition: all 0.2s; }
+        .pub:hover { background-color: #fcfbfa; }
+        .pub:hover::before { background: #8b0000; border-color: #8b0000; }
+        .pub-title { font-weight: 600; color: var(--text-dark); font-size: 0.97rem; line-height: 1.35; margin-bottom: 0.15rem; }
+        .pub-title a { color: inherit; text-decoration: none; background-image: linear-gradient(#8b0000, #8b0000); background-size: 0 1px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size 0.25s; }
+        .pub-title a:hover { background-size: 100% 1px; color: #5a0000; }
+        .pub-authors { color: var(--text-light); font-size: 0.86rem; margin-bottom: 0.15rem; }
+        .pub-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+        .pub-venue { font-style: italic; color: var(--text-medium); font-size: 0.85rem; margin-right: 0.2rem; }
+        .pub-tag { font-size: 0.68rem; letter-spacing: 0.4px; text-transform: uppercase; color: #6b6b6b; background: var(--bg-light); border: 1px solid var(--border-light); border-radius: 3px; padding: 0 0.4rem; line-height: 1.5; }
+        .pub-tag.review { color: #8b0000; border-color: #ead3d3; background: #fbf4f4; }
+        .pub-links { display: inline-flex; gap: 0.35rem; margin-left: auto; }
+        .pub-links a { font-size: 0.74rem; color: #8b0000; text-decoration: none; border: 1px solid #e3d0d0; border-radius: 3px; padding: 0.05rem 0.45rem; line-height: 1.5; transition: all 0.15s; white-space: nowrap; }
+        .pub-links a i { font-size: 0.7rem; margin-right: 0.25rem; }
+        .pub-links a:hover { background: #8b0000; color: #fff; border-color: #8b0000; }
+        @media (max-width: 640px) {
+            .pub-group { grid-template-columns: 1fr; }
+            .pub-year { text-align: left; padding: 0.3rem 0 0.2rem; }
+            .pub-list { border-left: none; }
+            .pub { padding-left: 0; }
+            .pub::before { display: none; }
+            .pub-links { margin-left: 0; }
+        }
+        .me { font-weight: 600; color: var(--text-dark); }
     </style>
 </head>
 <body>
@@ -64,42 +91,136 @@
     </div>
 
     <div id="main">
-        <h1 class="page-title">Selected Publications</h1>
-        <div class="publication-item">
-            <div class="publication-title">Toward Temporal Attribution Analytics in Dataflows</div>
-            <div class="publication-authors"><span class="me">C. Kosyfaki</span>, R. Zhang, N. Mamoulis, X. Zhou</div>
-            <div class="publication-venue">VLDB 2026</div>
+        <h1 class="page-title">Publications</h1>
+        <div class="pub-group">
+            <div class="pub-year small">Under submission</div>
+            <div class="pub-list">
+                <div class="pub">
+                    <div class="pub-title">Rethinking Provenance in Streaming Engines: The Case for Downstream Counts</div>
+                    <div class="pub-authors"><span class="me">C. Kosyfaki</span>, A. Simitsis</div>
+                    <div class="pub-meta"><span class="pub-venue">VLDB 2027</span><span class="pub-tag">Vision</span></div>
+                </div>
+            </div>
         </div>
-
-  <div class="publication-item">
-            <div class="publication-title">An (Updated) Overview of Data Provenance: Concepts, Challenges and Opportunities</div>
-            <div class="publication-authors"><span class="me">C. Kosyfaki</span>, P. Groth</div>
-            <div class="publication-venue">SIGMOD 2026 (tutorial track)</div>
-        </div>        
-        <div class="publication-item">
-            <div class="publication-title">BEACON: A Benchmark for Efficient and Accurate Counting of Subgraphs</div>
-            <div class="publication-authors">X. Zhu, M. M. Najafi, <span class="me">C. Kosyfaki</span>, X. Li, R. Cheng, L. V.S. Lakshmanan</div>
-            <div class="publication-venue">ICDE 2026</div>
+        <div class="pub-group">
+            <div class="pub-year">2026</div>
+            <div class="pub-list">
+                <div class="pub">
+                    <div class="pub-title"><a href="https://link.springer.com/article/10.1007/s10707-026-00592-0" target="_blank">Multi-granularity Spatiotemporal Flow Patterns</a></div>
+                    <div class="pub-authors"><span class="me">C. Kosyfaki</span>, N. Mamoulis, R. Cheng, B. Kao</div>
+                    <div class="pub-meta"><span class="pub-venue">GeoInformatica</span><span class="pub-tag">Journal</span><span class="pub-links"><a href="https://link.springer.com/article/10.1007/s10707-026-00592-0" target="_blank"><i class="fa-solid fa-book-open"></i>Publisher</a><a href="https://arxiv.org/abs/2512.16255" target="_blank"><i class="fa-solid fa-scroll"></i>arXiv</a></span></div>
+                </div>
+                <div class="pub">
+                    <div class="pub-title"><a href="vldb2026.pdf" target="_blank">Toward Temporal Attribution Analytics in Dataflows</a></div>
+                    <div class="pub-authors"><span class="me">C. Kosyfaki</span>, R. Zhang, N. Mamoulis, X. Zhou</div>
+                    <div class="pub-meta"><span class="pub-venue">PVLDB 2026</span><span class="pub-tag">Vision</span><span class="pub-links"><a href="vldb2026.pdf" target="_blank"><i class="fa-regular fa-file-pdf"></i>PDF</a><a href="https://dl.acm.org/doi/10.14778/3828612.3828635" target="_blank"><i class="fa-solid fa-link"></i>DOI</a></span></div>
+                </div>
+                <div class="pub">
+                    <div class="pub-title"><a href="https://dl.acm.org/doi/pdf/10.1145/3788853.3801877" target="_blank">An (Updated) Overview of Data Provenance: Concepts, Challenges and Opportunities</a></div>
+                    <div class="pub-authors"><span class="me">C. Kosyfaki</span>, P. Groth</div>
+                    <div class="pub-meta"><span class="pub-venue">SIGMOD 2026</span><span class="pub-tag">Tutorial</span><span class="pub-links"><a href="https://dl.acm.org/doi/pdf/10.1145/3788853.3801877" target="_blank"><i class="fa-regular fa-file-pdf"></i>PDF</a><a href="https://dl.acm.org/doi/10.1145/3788853.3801877" target="_blank"><i class="fa-solid fa-link"></i>DOI</a></span></div>
+                </div>
+                <div class="pub">
+                    <div class="pub-title"><a href="icde2026.pdf" target="_blank">BEACON: A Benchmark for Efficient and Accurate Counting of Subgraphs</a></div>
+                    <div class="pub-authors">X. Zhu, M. M. Najafi, <span class="me">C. Kosyfaki</span>, X. Li, R. Cheng, L. V.S. Lakshmanan</div>
+                    <div class="pub-meta"><span class="pub-venue">ICDE 2026</span><span class="pub-tag">Benchmark</span><span class="pub-links"><a href="icde2026.pdf" target="_blank"><i class="fa-regular fa-file-pdf"></i>PDF</a><a href="https://arxiv.org/abs/2504.10948" target="_blank"><i class="fa-solid fa-scroll"></i>arXiv</a></span></div>
+                </div>
+                <div class="pub">
+                    <div class="pub-title"><a href="https://arxiv.org/abs/2508.05061" target="_blank">Refine or Execute? A Cost-Based Framework for Socratic Query Refinement</a></div>
+                    <div class="pub-authors">R. Zhang, <span class="me">C. Kosyfaki</span>, S. L. Yip, X. Zhou</div>
+                    <div class="pub-meta"><span class="pub-venue">arXiv</span><span class="pub-tag">Preprint</span><span class="pub-links"><a href="https://arxiv.org/abs/2508.05061" target="_blank"><i class="fa-solid fa-scroll"></i>arXiv</a></span></div>
+                </div>
+            </div>
         </div>
-        <div class="publication-item">
-            <div class="publication-title">A Sampling-based Framework for Hypothesis Testing on Large Attributed Graphs</div>
-            <div class="publication-authors">Y. Wang, <span class="me">C. Kosyfaki</span>, S. Amer-Yahia, R. Cheng</div>
-            <div class="publication-venue">PVLDB 2024</div>
+        <div class="pub-group">
+            <div class="pub-year">2025</div>
+            <div class="pub-list">
+                <div class="pub">
+                    <div class="pub-title"><a href="sstd25.pdf" target="_blank">Generalized Origin-Destination-Time Flow Patterns</a></div>
+                    <div class="pub-authors"><span class="me">C. Kosyfaki</span>, N. Mamoulis, R. Cheng, B. Kao</div>
+                    <div class="pub-meta"><span class="pub-venue">SSTD 2025</span><span class="pub-links"><a href="sstd25.pdf" target="_blank"><i class="fa-regular fa-file-pdf"></i>PDF</a><a href="https://dl.acm.org/doi/10.1145/3748777.3748781" target="_blank"><i class="fa-solid fa-link"></i>DOI</a></span></div>
+                </div>
+            </div>
         </div>
-        <div class="publication-item">
-            <div class="publication-title">Provenance in Temporal Interaction Networks</div>
-            <div class="publication-authors"><span class="me">C. Kosyfaki</span>, N. Mamoulis</div>
-            <div class="publication-venue">ICDE 2022</div>
+        <div class="pub-group">
+            <div class="pub-year">2024</div>
+            <div class="pub-list">
+                <div class="pub">
+                    <div class="pub-title"><a href="hypothesis-graphs%28VLDB2024%29.pdf" target="_blank">A Sampling-based Framework for Hypothesis Testing on Large Attributed Graphs</a></div>
+                    <div class="pub-authors">Y. Wang, <span class="me">C. Kosyfaki</span>, S. Amer-Yahia, R. Cheng</div>
+                    <div class="pub-meta"><span class="pub-venue">PVLDB 2024</span><span class="pub-links"><a href="hypothesis-graphs%28VLDB2024%29.pdf" target="_blank"><i class="fa-regular fa-file-pdf"></i>PDF</a><a href="https://dl.acm.org/doi/10.14778/3681954.3681993" target="_blank"><i class="fa-solid fa-link"></i>DOI</a></span></div>
+                </div>
+            </div>
         </div>
-        <div class="publication-item">
-            <div class="publication-title">Flow Computation in Temporal Interaction Networks</div>
-            <div class="publication-authors"><span class="me">C. Kosyfaki</span>, N. Mamoulis, E. Pitoura, P. Tsaparas</div>
-            <div class="publication-venue">ICDE 2021</div>
+        <div class="pub-group">
+            <div class="pub-year">2023</div>
+            <div class="pub-list">
+                <div class="pub">
+                    <div class="pub-title"><a href="WSDM_23_SmartCity.pdf" target="_blank">SmartCityBus - A Platform for Smart Transportation Systems</a></div>
+                    <div class="pub-authors">G. Bouloukakis, C. Zeginis, N. Papadakis, K. Magoutis, G. Christodoulou, <span class="me">C. Kosyfaki</span>, K. Lampropoulos, N. Mamoulis</div>
+                    <div class="pub-meta"><span class="pub-venue">WSDM 2023</span><span class="pub-tag">Demo</span><span class="pub-links"><a href="WSDM_23_SmartCity.pdf" target="_blank"><i class="fa-regular fa-file-pdf"></i>PDF</a></span></div>
+                </div>
+                <div class="pub">
+                    <div class="pub-title"><a href="https://arxiv.org/abs/2310.04069" target="_blank">Spatio-temporal Flow Patterns</a></div>
+                    <div class="pub-authors"><span class="me">C. Kosyfaki</span>, N. Mamoulis, R. Cheng, B. Kao</div>
+                    <div class="pub-meta"><span class="pub-venue">arXiv</span><span class="pub-tag">Preprint</span><span class="pub-links"><a href="https://arxiv.org/abs/2310.04069" target="_blank"><i class="fa-solid fa-scroll"></i>arXiv</a></span></div>
+                </div>
+            </div>
         </div>
-        <div class="publication-item">
-            <div class="publication-title">Flow Motifs in Interaction Networks</div>
-            <div class="publication-authors"><span class="me">C. Kosyfaki</span>, N. Mamoulis, E. Pitoura, P. Tsaparas</div>
-            <div class="publication-venue">EDBT 2019</div>
+        <div class="pub-group">
+            <div class="pub-year">2022</div>
+            <div class="pub-list">
+                <div class="pub">
+                    <div class="pub-title"><a href="icde21.pdf" target="_blank">Provenance in Temporal Interaction Networks</a></div>
+                    <div class="pub-authors"><span class="me">C. Kosyfaki</span>, N. Mamoulis</div>
+                    <div class="pub-meta"><span class="pub-venue">ICDE 2022</span><span class="pub-links"><a href="icde21.pdf" target="_blank"><i class="fa-regular fa-file-pdf"></i>PDF</a><a href="https://arxiv.org/abs/2110.05041" target="_blank"><i class="fa-solid fa-scroll"></i>arXiv</a></span></div>
+                </div>
+            </div>
+        </div>
+        <div class="pub-group">
+            <div class="pub-year">2021</div>
+            <div class="pub-list">
+                <div class="pub">
+                    <div class="pub-title"><a href="https://dl.acm.org/doi/10.1145/3448016.3450581" target="_blank">Flow Provenance in Temporal Interaction Networks</a></div>
+                    <div class="pub-authors"><span class="me">C. Kosyfaki</span></div>
+                    <div class="pub-meta"><span class="pub-venue">SIGMOD 2021</span><span class="pub-tag">Short paper</span><span class="pub-links"><a href="https://dl.acm.org/doi/10.1145/3448016.3450581" target="_blank"><i class="fa-solid fa-link"></i>DOI</a></span></div>
+                </div>
+                <div class="pub">
+                    <div class="pub-title"><a href="flowcompICDE21.pdf" target="_blank">Flow Computation in Temporal Interaction Networks</a></div>
+                    <div class="pub-authors"><span class="me">C. Kosyfaki</span>, N. Mamoulis, E. Pitoura, P. Tsaparas</div>
+                    <div class="pub-meta"><span class="pub-venue">ICDE 2021</span><span class="pub-links"><a href="flowcompICDE21.pdf" target="_blank"><i class="fa-regular fa-file-pdf"></i>PDF</a></span></div>
+                </div>
+            </div>
+        </div>
+        <div class="pub-group">
+            <div class="pub-year">2019</div>
+            <div class="pub-list">
+                <div class="pub">
+                    <div class="pub-title"><a href="EDBT19.pdf" target="_blank">Flow Motifs in Interaction Networks</a></div>
+                    <div class="pub-authors"><span class="me">C. Kosyfaki</span>, N. Mamoulis, E. Pitoura, P. Tsaparas</div>
+                    <div class="pub-meta"><span class="pub-venue">EDBT 2019</span><span class="pub-links"><a href="EDBT19.pdf" target="_blank"><i class="fa-regular fa-file-pdf"></i>PDF</a></span></div>
+                </div>
+            </div>
+        </div>
+        <div class="pub-group">
+            <div class="pub-year">2018</div>
+            <div class="pub-list">
+                <div class="pub">
+                    <div class="pub-title">Flow Motifs in Complex Networks</div>
+                    <div class="pub-authors"><span class="me">C. Kosyfaki</span></div>
+                    <div class="pub-meta"><span class="pub-venue">HDMS 2018</span><span class="pub-tag">Poster</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="pub-group">
+            <div class="pub-year">2017</div>
+            <div class="pub-list">
+                <div class="pub">
+                    <div class="pub-title"><a href="https://users.ionio.gr/~emagos/EMCIS2017.pdf" target="_blank">The Privacy Paradox in the Context of Online Health Data Disclosure by Users</a></div>
+                    <div class="pub-authors"><span class="me">C. Kosyfaki</span>, N. P. Angelova, A. Tsohou, E. Magkos</div>
+                    <div class="pub-meta"><span class="pub-venue">EMCIS 2017</span><span class="pub-links"><a href="https://users.ionio.gr/~emagos/EMCIS2017.pdf" target="_blank"><i class="fa-regular fa-file-pdf"></i>PDF</a><a href="https://doi.org/10.1007/978-3-319-65930-5_34" target="_blank"><i class="fa-solid fa-link"></i>DOI</a></span></div>
+                </div>
+            </div>
         </div>
     </div>
 
