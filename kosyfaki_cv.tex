@@ -1,6 +1,6 @@
 \documentclass[10pt, letterpaper]{article}
 
-% Packages:
+
 \usepackage[
     ignoreheadfoot, % set margins without considering header and footer
     top=2 cm, % seperation between body and page edge from the top
@@ -39,7 +39,6 @@
 \usepackage{iftex} % check if engine is pdflatex, xetex or luatex
 \usepackage{etoolbox} % Required for patching environments cleanly
 
-% Ensure that generate pdf is machine readable/ATS parsable and sets Latin Modern:
 \ifPDFTeX
     \input{glyphtounicode}
     \pdfgentounicode=1
@@ -49,11 +48,11 @@
     \usepackage{newpxmath} % matching Palatino math
 \fi
 
-% FORCE SERIF (PALATINO) GLOBALLY OVER RENDERCV BLOCKS
+
 \renewcommand{\familydefault}{\rmdefault}
 \AtBeginDocument{\rmfamily}
 
-% Some settings:
+
 \AtBeginEnvironment{adjustwidth}{\partopsep0pt} % remove space before adjustwidth environment
 \pagestyle{empty} % no header or footer
 \setcounter{secnumdepth}{0} % no section numbering
@@ -145,13 +144,13 @@
   }%
 }%
 
-% save the original href command in a new command:
+
 \let\hrefWithoutArrow\href
 
-% new command for external links:
+
 \renewcommand{\href}[2]{\hrefWithoutArrow{#1}{\ifthenelse{\equal{#2}{}}{ }{#2 }\raisebox{.15ex}{\footnotesize \faExternalLink*}}}
 
-% list styles for publications and best papers
+
 \newlist{publist}{enumerate}{1}
 \setlist[publist]{label={[\arabic*]}, leftmargin=0.95cm, labelsep=0.2cm, topsep=0.05cm, itemsep=0.04cm, parsep=0pt, partopsep=0pt}
 \newcommand{\me}{\textbf{C. Kosyfaki}}
@@ -210,7 +209,7 @@
     This work builds on my earlier research on \textbf{temporal interaction networks (TINs)}, which I introduced: networks in which entities exchange quantities, such as money or passengers, over time, on which I studied flow patterns, flow computation, and the provenance of quantities.
     \end{onecolentry}
 
-%==================================================
+
     \section{\color{cvBlue}Education}
 
     \begin{twocolentry}{2019 – 2023}
@@ -251,7 +250,7 @@
         \end{highlights}
     \end{onecolentry}
 
-%==================================================
+
     \section{\color{cvBlue}Employment}
 
     \begin{twocolentry}{2025 – present}
@@ -309,7 +308,7 @@
         Research Assistant, Department of Computer Science
     \end{twocolentry}
 
-%==================================================
+
     \section{\color{cvBlue}Research Projects}
 
     \begin{twocolentry}{2025 – present}
@@ -335,7 +334,7 @@
         \end{highlights}
     \end{onecolentry}
 
-%==================================================
+
     \section{\color{cvBlue}Highlights}
 
     \begin{onecolentry}
@@ -348,7 +347,7 @@
         \textbf{BEACON - A Benchmark for Efficient and Accurate Counting of Subgraphs.} BEACON is a scalable and standardized dataset designed to evaluate ML-based techniques. It provides a unified dataset with ground truth subgraphs and different types of graphs (e.g., directed and undirected, weighted and unweighted).
     \end{onecolentry}
 
-%==================================================
+
     \section{\color{cvBlue}Publications}
 
     \begin{onecolentry}
@@ -390,7 +389,7 @@
     \end{publist}
     \end{onecolentry}
 
-%==================================================
+
     \section{\color{cvBlue}Talks and Tutorials}
 
     \begin{twocolentry}{2027}
@@ -406,7 +405,7 @@
         Invited talk: Flow Analytics in Large-Scale Networks, HKUST, CSE Department
     \end{twocolentry}
 
-%==================================================
+
     \section{\color{cvBlue}Teaching Experience}
 
     \begin{twocolentry}{Spring 2026}
@@ -453,7 +452,7 @@
         Introduction to Programming, Teaching Assistant
     \end{twocolentry}
 
-%==================================================
+
     \section{\color{cvBlue}Student Supervision}
 
     \begin{twocolentry}{\textbf{HKUST}}
@@ -503,7 +502,7 @@
         \end{highlights}
     \end{onecolentry}
 
-%==================================================
+
     \section{\color{cvBlue}Leadership and Other Contributions}
 
     \begin{onecolentry}
@@ -515,7 +514,7 @@
         \end{highlights}
     \end{onecolentry}
 
-%==================================================
+
     \section{\color{cvBlue}Academic Service}
 
     \subsection{Organization Committees}
@@ -584,18 +583,18 @@
         VLDB
     \end{twocolentry}
 
-%==================================================
+
     \section{\color{cvBlue}Awards}
 
     \begin{twocolentry}{2019}
         Christine Collet EDBT/ICDT Student Participation Award
     \end{twocolentry}
 
-%==================================================
+
     \section{\color{cvBlue}Skills}
 
     \begin{onecolentry}
-        \textbf{Programming languages:} Java, C, C++, Python, SQL\\
+        \textbf{Programming languages:} Java, C, C++, Python\\
         \textbf{Stream processing:} Apache Flink, Apache Kafka\\
         \textbf{Databases:} PostgreSQL (with PostGIS), DuckDB, InfluxDB, Neo4j\\
         \textbf{Other tools:} MATLAB, QGIS
