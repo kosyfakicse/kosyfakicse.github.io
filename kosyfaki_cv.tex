@@ -1,0 +1,604 @@
+\documentclass[10pt, letterpaper]{article}
+
+% Packages:
+\usepackage[
+    ignoreheadfoot, % set margins without considering header and footer
+    top=2 cm, % seperation between body and page edge from the top
+    bottom=2 cm, % seperation between body and page edge from the bottom
+    left=2 cm, % seperation between body and page edge from the left
+    right=2 cm, % seperation between body and page edge from the right
+    footskip=1.0 cm, % seperation between body and footer
+    % showframe % for debugging 
+]{geometry} % for adjusting page geometry
+\usepackage{titlesec} % for customizing section titles
+\usepackage{tabularx} % for making tables with fixed width columns
+\usepackage{seqsplit}
+\usepackage{xcolor}
+\usepackage{array} % tabularx requires this
+\usepackage[dvipsnames]{xcolor} % for coloring text
+\definecolor{primaryColor}{RGB}{0, 79, 144} % define primary color
+\definecolor{cvBlue}{rgb}{0.07,0.54,0.73} % heading/name blue (was 0.0,0.5,0.69)
+\usepackage{enumitem} % for customizing lists
+\usepackage{fontawesome5} % for using icons
+\usepackage{amsmath} % for math
+\usepackage[
+    pdftitle={Chrysanthi Kosyfaki's CV},
+    pdfauthor={Chrysanthi Kosyfaki},
+    pdfcreator={LaTeX with RenderCV},
+    colorlinks=true,
+    urlcolor=primaryColor
+]{hyperref} % for links, metadata and bookmarks
+\usepackage[pscoord]{eso-pic} % for floating text on the page
+\usepackage{calc} % for calculating lengths
+\usepackage{bookmark} % for bookmarks
+\usepackage{lastpage} % for getting the total number of pages
+\usepackage{changepage} % for one column entries (adjustwidth environment)
+\usepackage{paracol} % for two and three column entries
+\usepackage{ifthen} % for conditional statements
+\usepackage{needspace} % for avoiding page brake right after the section title
+\usepackage{iftex} % check if engine is pdflatex, xetex or luatex
+\usepackage{etoolbox} % Required for patching environments cleanly
+
+% Ensure that generate pdf is machine readable/ATS parsable and sets Latin Modern:
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[T1]{fontenc} 
+    \usepackage[utf8]{inputenc}
+    \usepackage{newpxtext} % Palatino text (as in the screenshot)
+    \usepackage{newpxmath} % matching Palatino math
+\fi
+
+% FORCE SERIF (PALATINO) GLOBALLY OVER RENDERCV BLOCKS
+\renewcommand{\familydefault}{\rmdefault}
+\AtBeginDocument{\rmfamily}
+
+% Some settings:
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt} % remove space before adjustwidth environment
+\pagestyle{empty} % no header or footer
+\setcounter{secnumdepth}{0} % no section numbering
+\setlength{\parindent}{0pt} % no indentation
+\setlength{\topskip}{0pt} % no top skip
+\setlength{\columnsep}{0cm} % set column seperation
+\makeatletter
+\let\ps@customFooterStyle\ps@plain % Copy the plain style to customFooterStyle
+\patchcmd{\ps@customFooterStyle}{\thepage}{
+    \color{gray!95}\underline{\small\rmfamily Chrysanthi Kosyfaki - Page \thepage{} of \pageref*{LastPage}}
+}{}{} % replace number by desired string
+\makeatother
+\pagestyle{customFooterStyle}
+
+\titleformat{\section}{\needspace{4\baselineskip}\rmfamily\bfseries\scshape\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+
+\titlespacing{\section}{
+    % left space:
+    -1pt
+}{
+    % top space:
+    0.3 cm
+}{
+    % bottom space:
+    0.2 cm
+} % section title spacing
+
+\renewcommand\labelitemi{$\circ$} % custom bullet points
+\newenvironment{highlights}{
+    \begin{itemize}[
+        topsep=0.10 cm,
+        parsep=0.10 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=0.4 cm + 10pt
+    ]
+}{
+    \end{itemize}
+} % new environment for highlights
+
+\newenvironment{highlightsforbulletentries}{
+    \begin{itemize}[
+        topsep=0.10 cm,
+        parsep=0.10 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=10pt
+    ]
+}{
+    \end{itemize}
+} % new environment for highlights for bullet entries
+
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{
+        0.2 cm + 0.00001 cm
+    }{
+        0.2 cm + 0.00001 cm
+    }\rmfamily
+}{
+    \end{adjustwidth}
+} % new environment for one column entries
+
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.5 cm}
+    \begin{paracol}{2}\rmfamily
+}{
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+} % new environment for two column entries
+
+\newenvironment{header}{
+    \setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}\rmfamily
+}{
+    \par\kern\topsep
+} % new environment for the header
+
+\newcommand{\placelastupdatedtext}{% \placetextbox{<horizontal pos>}{<vertical pos>}{<stuff>}
+  \AddToShipoutPictureFG*{% Add <stuff> to current page foreground
+    \put(
+        \LenToUnit{\paperwidth-2 cm-0.2 cm+0.05cm},
+        \LenToUnit{\paperheight-1.0 cm}
+    ){\vtop{{\null}\makebox[0pt][c]{
+        \small\color{gray!95}\rmfamily\text{Last updated in December 2026}\hspace{\widthof{Last updated in December 2026}}
+    }}}%
+  }%
+}%
+
+% save the original href command in a new command:
+\let\hrefWithoutArrow\href
+
+% new command for external links:
+\renewcommand{\href}[2]{\hrefWithoutArrow{#1}{\ifthenelse{\equal{#2}{}}{ }{#2 }\raisebox{.15ex}{\footnotesize \faExternalLink*}}}
+
+% list styles for publications and best papers
+\newlist{publist}{enumerate}{1}
+\setlist[publist]{label={[\arabic*]}, leftmargin=0.95cm, labelsep=0.2cm, topsep=0.05cm, itemsep=0.04cm, parsep=0pt, partopsep=0pt}
+\newcommand{\me}{\textbf{C. Kosyfaki}}
+\newcommand{\pubhead}[1]{\par\needspace{3\baselineskip}\vspace{0.12cm}\textbf{#1}\par}
+
+\begin{document}
+    \rmfamily
+
+    \newcommand{\AND}{\unskip
+        \cleaders\copy\ANDbox\hskip\wd\ANDbox
+        \ignorespaces
+    }
+
+    \newsavebox\ANDbox
+    \sbox\ANDbox{}
+
+    \placelastupdatedtext
+    \begin{header}
+        \textbf{\color{cvBlue}\fontsize{24pt}{24pt}\selectfont Chrysanthi Kosyfaki}
+
+        \vspace{0.3 cm}
+
+        \normalsize
+        \mbox{{\color{black}\footnotesize\faMapMarker*}\hspace*{0.13cm}Hong Kong SAR}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{mailto:ckosyfaki@cse.ust.hk}{\color{black}{\footnotesize\faEnvelope[regular]}\hspace*{0.13cm}ckosyfaki@cse.ust.hk}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{tel:+85284023864}{\color{black}{\footnotesize\faPhone*}\hspace*{0.13cm}+852 84023864}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{https://kosyfakicse.github.io}{\color{black}{\footnotesize\faLink}\hspace*{0.13cm}https://kosyfakicse.github.io}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{https://hk.linkedin.com/in/chrysanthi-kosyfaki-88b84b158}{\color{black}{\footnotesize\faLinkedinIn}\hspace*{0.13cm}Chrysanthi Kosyfaki}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{https://github.com/kosyfakicse}{\color{black}{\footnotesize\faGithub}\hspace*{0.13cm}kosyfakicse}}%
+    \end{header}
+
+    \vspace{0.3 cm - 0.3 cm}
+
+%==================================================
+    \section{\color{cvBlue}About me}
+
+    \begin{onecolentry}
+    My research is on data provenance for data-intensive systems: making it cheap enough for systems to keep, for as long as the data it describes, the information on which input data produced their outputs. I proposed \textbf{how-much provenance}, which reports how much data each source and each processing path contributed to an output, or to all outputs of a sink in a time window, without tracking individual tuples, and implemented it on Apache Flink. I also proposed \textbf{downstream provenance}, its forward counterpart, which starts from a source, for example one that produced faulty data, and counts the outputs that its data fed.
+
+    \vspace{0.12cm}
+    This work builds on my earlier research on \textbf{temporal interaction networks (TINs)}, which I introduced: networks in which entities exchange quantities, such as money or passengers, over time, on which I studied flow patterns, flow computation, and the provenance of quantities.
+    \end{onecolentry}
+
+%==================================================
+    \section{\color{cvBlue}Education}
+
+    \begin{twocolentry}{2019 – 2023}
+        University of Ioannina (UoI), Greece
+
+        PhD in Computer Science, Department of Computer Science and Engineering
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{highlights}
+            \item \underline{Thesis}: Flow Analytics in Large Graphs
+            \item \underline{Advisor}: Nikos Mamoulis
+        \end{highlights}
+    \end{onecolentry}
+
+    \vspace{0.15cm}
+    \begin{twocolentry}{2017 – 2018}
+        University of Ioannina (UoI), Greece
+
+        MSc in Computer Science, Department of Computer Science and Engineering
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{highlights}
+            \item \underline{Thesis}: Flow Motifs in Interaction Networks
+            \item \underline{Advisor}: Nikos Mamoulis
+        \end{highlights}
+    \end{onecolentry}
+
+    \vspace{0.15cm}
+    \begin{twocolentry}{2013 – 2017}
+        Ionian University, Greece
+
+        BSc in Computer Science
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{highlights}
+            \item \underline{Thesis}: Sentiment Analysis in Social Networks
+            \item \underline{Advisor}: Phivos Mylonas
+        \end{highlights}
+    \end{onecolentry}
+
+%==================================================
+    \section{\color{cvBlue}Employment}
+
+    \begin{twocolentry}{2025 – present}
+        Hong Kong University of Science and Technology (HKUST), Hong Kong SAR
+
+        Postdoctoral Fellow, Department of Computer Science and Engineering
+    \end{twocolentry}
+
+    \vspace{0.1cm}
+    \begin{twocolentry}{2026}
+        University of Hong Kong (HKU), Hong Kong SAR
+
+        Guest Lecturer, Department of Computer Science
+    \end{twocolentry}
+
+    \vspace{0.1cm}
+    \begin{twocolentry}{2025}
+        University of Hong Kong (HKU), Hong Kong SAR
+
+        Part-time Lecturer, Department of Computer Science
+    \end{twocolentry}
+
+    \vspace{0.1cm}
+    \begin{twocolentry}{2023 – 2025}
+        University of Hong Kong (HKU), Hong Kong SAR
+
+        Postdoctoral Fellow, Department of Computer Science
+    \end{twocolentry}
+
+    \vspace{0.1cm}
+    \begin{twocolentry}{2022}
+        University of Hong Kong (HKU) \& MTR Corporation, Hong Kong SAR
+
+        Research Assistant
+    \end{twocolentry}
+
+    \vspace{0.1cm}
+    \begin{twocolentry}{2020 – 2023}
+        University of Ioannina (UoI), Greece
+
+        Software Engineer, research projects ProximIoT and SmartCityBus
+    \end{twocolentry}
+
+    \vspace{0.1cm}
+    \begin{twocolentry}{2019}
+        University of Hong Kong (HKU), Hong Kong SAR
+
+        Research Visitor, Department of Computer Science
+    \end{twocolentry}
+
+    \vspace{0.1cm}
+    \begin{twocolentry}{2018}
+        University of Hong Kong (HKU), Hong Kong SAR
+
+        Research Assistant, Department of Computer Science
+    \end{twocolentry}
+
+%==================================================
+    \section{\color{cvBlue}Research Projects}
+
+    \begin{twocolentry}{2025 – present}
+        A Digital Twin for Enhancing Coastal Resilience against Extreme Storm Surges in Hong Kong
+
+        RGC Theme-based Research Scheme, T22-607/24-N
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{highlights}
+            \item Responsible for designing the data management system: it unifies multi-modal coastal data (e.g., a 53-year wave hindcast of 7.2 billion records from 15,523 sensors) under a common metadata model, with queries by space, time, and variable, and access without copying the data
+        \end{highlights}
+    \end{onecolentry}
+
+    \vspace{0.15cm}
+    \begin{twocolentry}{2025 – present}
+        High-performance Collaborative Edge Computing Enabling Smart City Applications: Framework and Methodologies
+
+        RGC Theme-based Research Scheme 2023/24
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{highlights}
+            \item In charge of developing the project's system, currently under development
+        \end{highlights}
+    \end{onecolentry}
+
+%==================================================
+    \section{\color{cvBlue}Highlights}
+
+    \begin{onecolentry}
+        \textbf{How-Much Provenance.} How-much provenance is a lightweight form of provenance for streaming dataflows. Instead of linking every output to the input tuples that produced it, it reports how much data each source and each processing path contributed to an output, or to all outputs of a sink within a time window. Implemented on Apache Flink, it adds less than 5\% overhead on five of six dataflows, keeps 2.2 to 26 times less metadata than fine-grained provenance, and answers provenance queries over time up to four orders of magnitude faster.
+
+        \vspace{0.2cm}
+        \textbf{Temporal Interaction Networks (TINs)} are a graph-based formalism for modeling time-varying data flows. Specifically, this type of network models dynamic systems where entities exchange quantities, such as financial transactions, transportation flows, or communication data. They can be used in a variety of problems, from computing the max-flow quantity from a source to a sink vertex to tracking the origin of a transferred quantity among the vertices (provenance).
+
+        \vspace{0.2cm}
+        \textbf{BEACON - A Benchmark for Efficient and Accurate Counting of Subgraphs.} BEACON is a scalable and standardized dataset designed to evaluate ML-based techniques. It provides a unified dataset with ground truth subgraphs and different types of graphs (e.g., directed and undirected, weighted and unweighted).
+    \end{onecolentry}
+
+%==================================================
+    \section{\color{cvBlue}Publications}
+
+    \begin{onecolentry}
+    {\small $^{*}$\,student I (co-)supervised; \ $^{\dagger}$\,equal contribution.}
+
+    \pubhead{Under revision or submission}
+    \begin{publist}[series=pubs]
+        \item \me, P. Simatis, N. Mamoulis. \textit{How-Much Provenance for Streaming Dataflows}. VLDB 2027 (submitted).
+        \item \me, A. Simitsis. \textit{Rethinking Provenance in Streaming Engines: The Case for Downstream Counts}. Under submission.
+        \item N. Shabuerjiang$^{*}$, Z. Liu, L. Li, \me, H. Huang, A. Zhou, W. Hua, X. Zhou. \textit{Enhancing Constrained Shortest Path Resilience with Approximate Skyline Board Index}. VLDB Journal (under revision).
+    \end{publist}
+
+    \pubhead{Conferences and journals}
+    \begin{publist}[resume*=pubs]
+        \item \me, N. Mamoulis, R. Cheng, B. Kao. \textit{Multi-granularity Spatiotemporal Flow Patterns}. GeoInformatica, 2026.
+        \item \me, R. Zhang, N. Mamoulis, X. Zhou. \textit{Toward Temporal Attribution Analytics in Dataflows}. VLDB 2026 (vision paper).
+        \item X. Zhu$^{*\dagger}$, M. M. Najafi$^{*\dagger}$, \me, X. Li, R. Cheng, L. V. S. Lakshmanan. \textit{BEACON: A Benchmark for Efficient and Accurate Counting of Subgraphs}. ICDE 2026.
+        \item \me, N. Mamoulis, R. Cheng, B. Kao. \textit{Generalized Origin-Destination-Time Flow Patterns}. SSTD 2025.
+        \item Y. Wang$^{*}$, \me, S. Amer-Yahia, R. Cheng. \textit{A Sampling-based Framework for Hypothesis Testing on Large Attributed Graphs}. VLDB 2024.
+        \item G. Bouloukakis, C. Zeginis, N. Papadakis, K. Magoutis, G. Christodoulou, \me, K. Lampropoulos, N. Mamoulis. \textit{SmartCityBus: A Platform for Smart Transportation Systems}. WSDM 2023.
+        \item \me, N. Mamoulis. \textit{Provenance in Temporal Interaction Networks}. ICDE 2022.
+        \item \me, N. Mamoulis, E. Pitoura, P. Tsaparas. \textit{Flow Computation in Temporal Interaction Networks}. ICDE 2021.
+        \item \me, N. Mamoulis, E. Pitoura, P. Tsaparas. \textit{Flow Motifs in Interaction Networks}. EDBT 2019.
+        \item \me, N. Angelova, A. Tsohou, E. Mangos. \textit{The Privacy Paradox in the Context of Online Health Data Disclosure by Users}. EMCIS 2017.
+    \end{publist}
+
+    \pubhead{Tutorials}
+    \begin{publist}[resume*=pubs]
+        \item \me, Y. Pang. \textit{Explaining Results in Data Systems: From Query Answers to Learned Components}. ICDE 2027 (tutorial).
+        \item \me, P. Groth. \textit{An (Updated) Overview of Data Provenance: Concepts, Challenges and Opportunities}. SIGMOD 2026 (tutorial).
+    \end{publist}
+
+    \pubhead{Preprints and posters}
+    \begin{publist}[resume*=pubs]
+        \item R. Zhang, \me, S. L. Yip, X. Zhou. \textit{Refine or Execute? A Cost-Based Framework for Socratic Query Refinement}. arXiv, 2026.
+        \item \me, N. Mamoulis, R. Cheng, B. Kao. \textit{Spatiotemporal Flow Patterns}. arXiv, 2023.
+        \item \me, N. Mamoulis. \textit{Flow Provenance in Temporal Interaction Networks}. SIGMOD 2021 (Student Research Competition).
+        \item \me. \textit{Flow Motifs in Complex Networks}. HDMS 2018 (poster).
+    \end{publist}
+    \end{onecolentry}
+
+%==================================================
+    \section{\color{cvBlue}Talks and Tutorials}
+
+    \begin{twocolentry}{2027}
+        Tutorial: Explaining Results in Data Systems, ICDE 2027 (accepted)
+    \end{twocolentry}
+    \begin{twocolentry}{2026}
+        Tutorial: An (Updated) Overview of Data Provenance, SIGMOD 2026 (presenter)
+    \end{twocolentry}
+    \begin{twocolentry}{October 2025}
+        Invited talk: Temporal Provenance in Temporal Interaction Networks, University of Amsterdam, INDE lab
+    \end{twocolentry}
+    \begin{twocolentry}{November 2024}
+        Invited talk: Flow Analytics in Large-Scale Networks, HKUST, CSE Department
+    \end{twocolentry}
+
+%==================================================
+    \section{\color{cvBlue}Teaching Experience}
+
+    \begin{twocolentry}{Spring 2026}
+        University of Hong Kong (HKU), Department of Computer Science
+
+        COMP7108 Network Data Analytics (MSc), 188 students
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{highlights}
+            \item Guest Lecturer: prepared the course and co-taught it with Prof. Nikos Mamoulis
+        \end{highlights}
+    \end{onecolentry}
+
+    \vspace{0.1cm}
+    \begin{twocolentry}{Spring 2025}
+        University of Hong Kong (HKU), Department of Computer Science
+
+        COMP7108 Network Data Analytics (MSc), 150 students
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{highlights}
+            \item Instructor: designed and taught the course
+        \end{highlights}
+    \end{onecolentry}
+
+    \vspace{0.1cm}
+    \begin{twocolentry}{2019 – 2023}
+        University of Ioannina (UoI), Department of Computer Science and Engineering
+
+        Complex Data Management, Teaching Assistant
+    \end{twocolentry}
+
+    \vspace{0.1cm}
+    \begin{twocolentry}{Spring 2018}
+        University of Ioannina (UoI), Department of Computer Science and Engineering
+
+        Object Oriented Programming, Teaching Assistant
+    \end{twocolentry}
+
+    \vspace{0.1cm}
+    \begin{twocolentry}{2017 – 2022}
+        University of Ioannina (UoI), Department of Computer Science and Engineering
+
+        Introduction to Programming, Teaching Assistant
+    \end{twocolentry}
+
+%==================================================
+    \section{\color{cvBlue}Student Supervision}
+
+    \begin{twocolentry}{\textbf{HKUST}}
+        \textbf{PhD student (co-supervised)}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{highlights}
+            \item \underline{Nujibieke Shabuerjiang}: constrained shortest path resilience
+        \end{highlights}
+    \end{onecolentry}
+
+    \vspace{0.1cm}
+    \begin{twocolentry}{\textbf{HKUST}}
+        \textbf{Undergraduate research projects}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{highlights}
+            \item \underline{Ge YiQing}: evaluating data provenance on stream processing engines
+            \item \underline{Wai Yan Chen}: downstream provenance
+            \item \underline{Chun Sing Chui} and \underline{Kam Wing Lau}: temporal attribution on streaming systems
+            \item \underline{Ningzi Guo} and \underline{Nihal Sameel Pari} (2026): visualization of urban mobility
+        \end{highlights}
+    \end{onecolentry}
+
+    \vspace{0.1cm}
+    \begin{twocolentry}{\textbf{HKU}}
+        \textbf{PhD students (co-supervised)}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{highlights}
+            \item \underline{Carrie Wang}: hypothesis testing on graphs (first author of our joint paper)
+            \item \underline{Xiangju Zhu}: subgraph counting (co-first author of our joint paper, with equal contribution)
+            \item \underline{Matin Najafi}: subgraph counting (co-first author of our joint paper, with equal contribution), now a researcher at Huawei, Hong Kong
+        \end{highlights}
+    \end{onecolentry}
+
+    \vspace{0.1cm}
+    \begin{twocolentry}{\textbf{UoI}}
+        \textbf{Bachelor theses}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{highlights}
+            \item \underline{Ioanna Papayianni} (2020): developing efficient algorithms for analyzing flow patterns in large networks
+            \item \underline{Dimitris Zervas} (2021): detecting the origin of transactions in the Bitcoin network
+            \item \underline{Sotiria Kastana} (2021): design and development of a synthetic indoor movement generator
+            \item \underline{Vasileios Georgoulas} (2023): a web application for passenger movement with public transport
+        \end{highlights}
+    \end{onecolentry}
+
+%==================================================
+    \section{\color{cvBlue}Leadership and Other Contributions}
+
+    \begin{onecolentry}
+        \begin{highlights}
+            \item \textbf{Lab reading group (HKUST, 2025 – present):} organize a weekly reading group, in which every member, postdocs included, reports on ideas and results and two students lead the discussion of a paper, and host talks by researchers from academia and industry twice a month.
+            \item \textbf{Communication:} gave invited talks at the University of Amsterdam and HKUST and a tutorial on data provenance at SIGMOD 2026, and will give a tutorial on explaining results in data systems at ICDE 2027; prepared undergraduate and postgraduate students to present their research in a workshop on giving talks at HKUST (October 9, 2025).
+            \item \textbf{Teaching:} designed a new MSc course, Network Data Analytics (150 students in 2025), and rebuilt it around data management and systems for its second edition (188 students in 2026).
+            \item \textbf{Industry:} joint project between HKU and MTR Corporation, the Hong Kong metro operator (2022); collaborative edge computing project led by the Hong Kong Polytechnic University, with industrial partners including Huawei and Alibaba Group (2025 – present).
+        \end{highlights}
+    \end{onecolentry}
+
+%==================================================
+    \section{\color{cvBlue}Academic Service}
+
+    \subsection{Organization Committees}
+    \vspace{-0.2cm}
+    \begin{twocolentry}{2025 – 2026}
+        Co-chair, TKDE poster track, ICDE
+    \end{twocolentry}
+    \begin{twocolentry}{2026}
+        Publicity chair, MDM 2026
+    \end{twocolentry}
+
+    \subsection{Conference Program Committees}
+    \vspace{-0.2cm}
+    \begin{twocolentry}{2024 – 2027}
+        VLDB
+    \end{twocolentry}
+    \begin{twocolentry}{2025 – 2027}
+        ICDE
+    \end{twocolentry}
+    \begin{twocolentry}{2027}
+        KDD, Datasets and Benchmarks Track (Cycle 2)
+    \end{twocolentry}
+    \begin{twocolentry}{2027}
+        DASFAA (Senior PC member)
+    \end{twocolentry}
+    \begin{twocolentry}{2025}
+        SIGSPATIAL
+    \end{twocolentry}
+    \begin{twocolentry}{2022 – 2023}
+        PAKDD
+    \end{twocolentry}
+
+    \subsection{Journal Reviewing}
+    \vspace{-0.2cm}
+    \begin{twocolentry}{2024 – 2026}
+        VLDB Journal
+    \end{twocolentry}
+    \begin{twocolentry}{2024 – 2026}
+        IEEE TKDE
+    \end{twocolentry}
+
+    \subsection{External Reviewer}
+    \vspace{-0.2cm}
+    \begin{twocolentry}{2019 – 2024}
+        ICDE
+    \end{twocolentry}
+    \begin{twocolentry}{2019 – 2023}
+        VLDB
+    \end{twocolentry}
+    \begin{twocolentry}{2021 – 2023}
+        SIGMOD
+    \end{twocolentry}
+    \begin{twocolentry}{2018 – 2020}
+        EDBT
+    \end{twocolentry}
+    \begin{twocolentry}{2019}
+        KDD
+    \end{twocolentry}
+
+    \subsection{Student Volunteer}
+    \vspace{-0.2cm}
+    \begin{twocolentry}{2023}
+        EDBT
+    \end{twocolentry}
+    \begin{twocolentry}{2020}
+        VLDB
+    \end{twocolentry}
+
+%==================================================
+    \section{\color{cvBlue}Awards}
+
+    \begin{twocolentry}{2019}
+        Christine Collet EDBT/ICDT Student Participation Award
+    \end{twocolentry}
+
+%==================================================
+    \section{\color{cvBlue}Skills}
+
+    \begin{onecolentry}
+        \textbf{Programming languages:} Java, C, C++, Python, SQL\\
+        \textbf{Stream processing:} Apache Flink, Apache Kafka\\
+        \textbf{Databases:} PostgreSQL (with PostGIS), DuckDB, InfluxDB, Neo4j\\
+        \textbf{Other tools:} MATLAB, QGIS
+    \end{onecolentry}
+
+\end{document}
